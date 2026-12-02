@@ -8,3 +8,8 @@ trabalho/render/
 trabalho/conferencia.pdf
 __pycache__/
 trabalho/modelo/
+
+# PDFs dos estudos incluídos (direitos autorais; só local)
+saida/estudos_incluidos/pdfs/
+saida/~$*
+saida/~WRL*.tmp

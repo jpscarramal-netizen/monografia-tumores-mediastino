@@ -17,7 +17,7 @@ import gera_docx as G  # noqa: E402  (reuse helpers: para, heading, centered_tit
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SEC = os.path.join(ROOT, "trabalho", "secoes")
-OUT = os.path.join(ROOT, "saida", "monografia_tumores_mediastino.docx")
+OUT = os.path.join(ROOT, "saida", "monografia_tumores_mediastino_v3.docx")
 FIG1 = os.path.join(ROOT, "trabalho", "figuras", "figura1_prisma.png")
 
 AUTORES = "[NOMES DOS INTEGRANTES DO GRUPO 6]"
@@ -62,12 +62,12 @@ def read(name):
 
 def add_runs(p, text, size=12):
     """Add text to paragraph p, rendering **bold** and *italic* spans."""
-    for part in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", text):
+    for part in re.split(r"(\*\*[^*]+\*\*)", text):
         if not part:
             continue
         r = p.add_run(part.strip("*") if part.startswith("*") else part)
         r.bold = part.startswith("**")
-        r.italic = part.startswith("*") and not part.startswith("**")
+        r.italic = False
         r.font.name, r.font.size, r.font.color.rgb = G.FONT, Pt(size), G.BLACK
 
 
