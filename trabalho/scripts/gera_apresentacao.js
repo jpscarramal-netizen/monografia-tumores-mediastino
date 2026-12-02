@@ -60,7 +60,7 @@ async function icon(Comp, color, size = 256) {
     background: { color: C.background1 },
     objects: [
       { text: footer },
-      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.95, fontFace: "Cambria", fontSize: 32, bold: true, color: C.text1, valign: "middle", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.95, fontFace: "Cambria", fontSize: 32, bold: true, color: C.text1, valign: "middle", align: "left", margin: 0 }, text: "" } },
     ],
     slideNumber: { x: 12.2, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4, align: "right" },
   });
@@ -122,7 +122,7 @@ async function icon(Comp, color, size = 256) {
   s.addNotes("(cerca de 30 segundos) Bom dia a todos. Vou apresentar a nossa revisão sistemática sobre o estado atual do tratamento cirúrgico dos tumores do mediastino anterior, comparando as três vias de acesso usadas hoje: a via aberta, por esternotomia, a videotoracoscopia, que chamamos de VATS, e a cirurgia robótica, a RATS. A pergunta central é simples: a via de acesso muda o resultado oncológico e o pós-operatório desses pacientes?");
 
   // ============ 2 CONTEXTO ============
-  s = content("Tumores raros, em que a ressecção completa define o prognóstico", "Abertura");
+  s = content("Tumores raros, prognóstico definido pela R0", "Abertura");
   const stats = [
     ["~2", "casos por milhão de habitantes por ano: timoma (EUA)"],
     ["0,48", "caso por milhão por ano: carcinoma tímico (EUA)"],
@@ -141,16 +141,16 @@ async function icon(Comp, color, size = 256) {
     [ic.robot, C.accent1, "Cirurgia robótica (RATS)", "visão 3D, filtro de tremor, instrumentos articulados"],
   ];
   steps.forEach(([img, col, h, d], i) => {
-    const y = 2.2 + i * 1.15;
-    circleIcon(s, img, 7.1, y, 0.8, col, "evolucao_" + i);
-    T(s, h, { x: 8.1, y: y, w: 4.6, h: 0.4, fontSize: 16, bold: true });
-    T(s, d, { x: 8.1, y: y + 0.4, w: 4.6, h: 0.6, fontSize: 14, color: C.accent4 });
+    const y = 2.15 + i * 0.95;
+    circleIcon(s, img, 7.1, y, 0.72, col, "evolucao_" + i);
+    T(s, h, { x: 8.0, y: y - 0.02, w: 4.7, h: 0.38, fontSize: 16, bold: true });
+    T(s, d, { x: 8.0, y: y + 0.36, w: 4.7, h: 0.45, fontSize: 13, color: C.accent4 });
   });
-  card(s, 0.6, 4.95, 12.1, 1.35, "contexto_china", "FBE6E1");
+  card(s, 0.6, 5.05, 12.1, 1.3, "contexto_china", "FBE6E1");
   T(s, [
     { text: "7,1% → 66,2%  ", options: { fontFace: "Cambria", fontSize: 30, bold: true, color: C.accent1 } },
     { text: "uso da via minimamente invasiva em tumores localmente avançados, em pouco mais de uma década (centro chinês)", options: { fontSize: 16 } },
-  ], { x: 0.9, y: 5.1, w: 11.6, h: 1.05, valign: "middle" });
+  ], { x: 0.9, y: 5.15, w: 11.6, h: 1.1, valign: "middle" });
   src(s, "Riely et al., 2025; Fang et al., 2026; Yang et al., 2020; Agatsuma et al., 2017; Gu et al., 2023; Shen et al., 2026");
   s.addNotes("(cerca de 1 minuto) Os tumores epiteliais tímicos são as neoplasias mais frequentes do mediastino anterior, mas são raros: nos Estados Unidos, cerca de dois casos por milhão de habitantes por ano para o timoma e 0,48 por milhão para o carcinoma tímico. A cirurgia é o tratamento predominante, e a ressecção completa, a R0, é o principal objetivo oncológico e um dos fatores prognósticos mais importantes. Tradicionalmente, essa ressecção é feita por esternotomia. Desde a primeira timectomia videotoracoscópica, em 1992, a via minimamente invasiva evoluiu para a robótica. No Japão, cerca de 30% das timectomias já eram feitas por VATS, e num centro chinês o uso da via minimamente invasiva em tumores localmente avançados passou de 7,1% para 66,2% em pouco mais de uma década.");
 
@@ -380,11 +380,16 @@ async function icon(Comp, color, size = 256) {
   ];
   sub.forEach(([img, col, h, items], i) => {
     const x = 0.6 + i * 4.1;
-    card(s, x, 1.6, 3.8, 4.75, "subgrupo_" + i);
+    card(s, x, 1.6, 3.8, 3.65, "subgrupo_" + i);
     circleIcon(s, img, x + 0.25, 1.85, 0.75, col, "subgrupo_" + i);
     T(s, h, { x: x + 1.15, y: 1.85, w: 2.5, h: 0.75, fontSize: 18, bold: true, valign: "middle" });
-    T(s, items.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < items.length - 1 } })), { x: x + 0.25, y: 2.85, w: 3.35, h: 3.35, fontSize: 14, paraSpaceAfter: 8 });
+    T(s, items.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < items.length - 1 } })), { x: x + 0.25, y: 2.85, w: 3.35, h: 2.3, fontSize: 14, paraSpaceAfter: 8 });
   });
+  card(s, 0.6, 5.5, 12.1, 0.9, "subgrupo_alerta", "FBE6E1");
+  T(s, [
+    { text: "Viés de seleção pesa mais aqui: ", options: { bold: true, color: C.accent1 } },
+    { text: "a diretriz de Falkson et al. (2022) mantém a via aberta como padrão no estádio III." },
+  ], { x: 0.9, y: 5.55, w: 11.6, h: 0.8, fontSize: 16, valign: "middle" });
   src(s, "Liang et al., 2026; Manyak 2024; Al-Thani 2024; Nachira 2025; Yang 2024; Gu 2023; Jeon 2020; Holleran 2022; Hurd 2022");
   s.addNotes("(cerca de 1 minuto) Os tumores grandes, a doença localmente avançada e o carcinoma tímico concentram a maior incerteza. Nos tumores grandes, uma metanálise mostrou menos complicações e até menor recorrência com a via minimamente invasiva, e os registros com tumores de quatro ou cinco centímetros ou mais não mostraram perda de R0 nem de sobrevida. Na doença localmente avançada, a VATS subxifoide reduziu as complicações a cerca de um quarto das da esternotomia, com recorrência semelhante. Mas aqui o viés de seleção pesa muito, e por isso a diretriz de Ontário mantém a via aberta como padrão no estádio III. No carcinoma tímico, há apenas três registros pequenos, sem diferença entre as vias, número insuficiente para qualquer recomendação.");
 
@@ -402,14 +407,20 @@ async function icon(Comp, color, size = 256) {
     T(s, h, { x: 1.55, y, w: 6.2, h: 0.42, fontSize: 17, bold: true });
     T(s, d, { x: 1.55, y: y + 0.42, w: 6.2, h: 0.8, fontSize: 14, color: C.accent4 });
   });
-  card(s, 8.2, 1.6, 4.5, 4.75, "lacuna_card", HEX.dark);
+  card(s, 8.2, 1.6, 4.5, 3.4, "lacuna_card", HEX.dark);
   circleIcon(s, ic.clock, 8.45, 1.85, 0.75, C.accent1, "lacuna");
   T(s, "Lacuna", { x: 9.4, y: 1.95, w: 3.1, h: 0.55, fontSize: 22, bold: true, color: C.background1 });
   T(s, [
     { text: "Primeiro ensaio randomizado RATS x VATS (estádios I e II) em andamento", options: { bullet: true, breakLine: true } },
     { text: "Desfecho primário: drenagem torácica total, e não R0 nem sobrevida", options: { bullet: true, breakLine: true } },
     { text: "Faltam ensaios com desfecho oncológico e seguimento longo", options: { bullet: true } },
-  ], { x: 8.45, y: 2.85, w: 4.05, h: 3.3, fontSize: 15, color: C.background1, paraSpaceAfter: 10 });
+  ], { x: 8.45, y: 2.75, w: 4.05, h: 2.15, fontSize: 15, color: C.background1, paraSpaceAfter: 8 });
+  card(s, 0.6, 5.3, 12.1, 1.05, "tnm_card");
+  circleIcon(s, ic.ruler, 0.85, 5.45, 0.75, C.accent3, "tnm");
+  T(s, [
+    { text: "TNM, 9ª edição: ", options: { bold: true } },
+    { text: "tumores T1a e T1b passaram a ser separados no limite de 5 cm (Ruffini et al., 2023)." },
+  ], { x: 1.85, y: 5.35, w: 10.65, h: 0.95, fontSize: 15, valign: "middle" });
   src(s, "Falkson et al., 2022; Riely et al., 2025; Ardeshir-Larinani et al., 2026; Ruffini et al., 2023; Wang et al., 2025");
   s.addNotes("(cerca de 1 minuto) As diretrizes refletem esse cenário. A diretriz de Ontário considera as vias aberta e minimamente invasiva igualmente padrão nos estádios I e II, mas com certeza de evidência muito baixa. O NCCN é mais restritivo e admite a via minimamente invasiva apenas quando todos os objetivos oncológicos podem ser atingidos, em centros especializados. A IASLC atribui a escolha à experiência do cirurgião e do serviço; e a nona edição do TNM passou a separar os tumores T1a e T1b no limite de cinco centímetros. A principal lacuna: o primeiro ensaio randomizado entre robótica e videotoracoscopia está em andamento, mas o desfecho primário é a drenagem torácica total, e não a ressecção completa nem a sobrevida.");
 

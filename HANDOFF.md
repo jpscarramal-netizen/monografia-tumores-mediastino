@@ -12,6 +12,12 @@ Versão 2 completa em `saida/monografia_tumores_mediastino.docx` (e `.pdf`, 34 p
 - Pasta `saida/estudos_incluidos/`: `pdfs/` (40 de 40 PDFs, DOI conferido em cada um, fora do git), `extracao_dados.xlsx` (Quadro 1, Tabela 1, fichas de extração, excluídos, PRISMA, PDFs), `log_pdfs.csv`.
 - Os 9 PDFs que faltavam foram baixados em 02/12 na rede da UFOP pelo navegador (um download por aba; arquivos caem em D:\).
 
+## Apresentação oral (02/12/2026)
+
+- Duas versões em `saida/apresentacao/`, feitas em sessões paralelas a partir da v3: `apresentacao_congresso_mediastino.pptx` (15 slides, notas do apresentador ~12 a 14 min, gerador `trabalho/scripts/gera_apresentacao.js`) e `apresentacao_congresso_tumores_mediastino.pptx` (16 slides, gerador `trabalho/apresentacao/gera_apresentacao.js`). O JP escolhe uma; a outra pode ser apagada.
+- Para regerar a de 15 slides: em `trabalho/apresentacao`, `NODE_PATH=node_modules node ../scripts/gera_apresentacao.js`.
+- Erro de digitação no Métodos da v3: "independents" (deveria ser "independentes").
+
 ## Já validado, não mexer
 
 - PRISMA: `trabalho/prisma_numeros.md` (1.467 identificados, 755 duplicatas, 712 triados, 50 texto completo, 40 incluídos).
