@@ -52,6 +52,10 @@ def frame(prs, logo=True):
 
 
 cns_deck._frame = frame  # the model's slide_* functions look _frame up at call time
+_model_note_box = cns_deck.note_box
+cns_deck.note_box = lambda sl, x, y, w, body, title="Nota:", pt=16.0: _model_note_box(sl, x, y, w, body, title=title, pt=pt)
+_model_note_h = cns_deck.note_h
+cns_deck.note_h = lambda w, body, title="Nota:", pt=16.0: _model_note_h(w, body, title=title, pt=pt)
 
 
 def cover(prs):
@@ -140,7 +144,7 @@ def result(prs, outcome, effect, ci, verdict, col_a, col_b, rows_, note=None, no
     if source:
         footnote(sl, source)
     lx, lw = MARGIN, W - MARGIN * 2
-    labw = lw * 0.52
+    labw = lw * 0.46
     colw = (lw - labw) / 2
     y = 2.15
     text(sl, lx + labw, y, colw, 0.45, [[(col_a, 22.0, True, RULE)]], align=PP_ALIGN.CENTER)

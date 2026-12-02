@@ -15,6 +15,7 @@ Versão 2 completa em `saida/monografia_tumores_mediastino.docx` (e `.pdf`, 34 p
 ## Apresentação oral (02/12/2026)
 
 - Duas versões em `saida/apresentacao/`, feitas em sessões paralelas a partir da v3: `apresentacao_congresso_mediastino.pptx` (15 slides, notas do apresentador ~12 a 14 min, gerador `trabalho/scripts/gera_apresentacao.js`) e `apresentacao_congresso_tumores_mediastino.pptx` (16 slides, gerador `trabalho/apresentacao/gera_apresentacao.js`). O JP escolhe uma; a outra pode ser apagada.
+- Versão no MODELO DO JP (mini oral CNS 2026, IVT x MT, `cns2026-posters/d_dmvo_v4.py`): `apresentacao_congresso_mediastino_modelo_CNS.pptx` (16 slides, sem logo do CNS, faixa com o nome da UFOP), gerada por `python -I trabalho/scripts/gera_apresentacao_cns.py`, que importa os helpers de `../cns2026-posters/cns_deck.py` e as notas de `trabalho/apresentacao/notas.json`. É a que o JP pediu ("aquele modelo meu").
 - Para regerar a de 15 slides: em `trabalho/apresentacao`, `NODE_PATH=node_modules node ../scripts/gera_apresentacao.js`.
 - Erro de digitação no Métodos da v3: "independents" (deveria ser "independentes").
 
