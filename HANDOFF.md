@@ -9,8 +9,8 @@ Versão 2 completa em `saida/monografia_tumores_mediastino.docx` (e `.pdf`, 34 p
 ## Atualização de 02/12/2026
 
 - O JP edita a monografia direto no Word (`saida/monografia_tumores_mediastino.docx`); nunca regerar por cima dela. Cópias minhas vão com sufixo (`_v3`, `_v4_extracao_sintese`).
-- Pasta `saida/estudos_incluidos/`: `pdfs/` (31 de 40 PDFs, fora do git), `extracao_dados.xlsx` (Quadro 1, Tabela 1, fichas de extração, excluídos, PRISMA, PDFs), `log_pdfs.csv`.
-- Faltam 9 PDFs (Alvarado 2022, Gu 2018, Holleran 2022, Huang 2025, Hurd 2022, Kamel 2019, Manyak 2024, Patel 2024, Yang 2024): baixar na rede da UFOP com `python -I trabalho/scripts/baixa_pdfs.py` e regerar o Excel com `python -I trabalho/scripts/gera_excel_extracao.py`.
+- Pasta `saida/estudos_incluidos/`: `pdfs/` (40 de 40 PDFs, DOI conferido em cada um, fora do git), `extracao_dados.xlsx` (Quadro 1, Tabela 1, fichas de extração, excluídos, PRISMA, PDFs), `log_pdfs.csv`.
+- Os 9 PDFs que faltavam foram baixados em 02/12 na rede da UFOP pelo navegador (um download por aba; arquivos caem em D:\).
 
 ## Já validado, não mexer
 
